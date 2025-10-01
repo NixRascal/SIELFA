@@ -28,11 +28,13 @@
     <body class="font-sans antialiased">
         <div class="admin-container">
             @include('layouts.sidebar')
+            <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
             <!-- Main Content Area -->
             <div class="main-content">
-                @include('layouts.topbar')
-                
+                <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
                 <!-- Page Content -->
                 <main class="admin-main">
                     @yield('content')
@@ -45,6 +47,40 @@
         
         <!-- Custom Admin JS -->
         <script src="{{ asset('js/admin.js') }}"></script>
+        
+        <!-- Lucide Icons -->
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script>
+            window.addEventListener('load', function() {
+                if (window.lucide && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons();
+                }
+            });
+            // Mobile sidebar toggle
+            document.addEventListener('DOMContentLoaded', function() {
+                var toggle = document.getElementById('sidebarToggle');
+                var sidebar = document.querySelector('.admin-sidebar');
+                var backdrop = document.getElementById('sidebarBackdrop');
+                function toggleSidebar(forceShow) {
+                    var willShow = typeof forceShow === 'boolean' ? forceShow : !sidebar.classList.contains('show');
+                    if (willShow) {
+                        sidebar.classList.add('show');
+                        if (backdrop) backdrop.classList.add('show');
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        sidebar.classList.remove('show');
+                        if (backdrop) backdrop.classList.remove('show');
+                        document.body.style.overflow = '';
+                    }
+                }
+                if (toggle && sidebar) {
+                    toggle.addEventListener('click', function() { toggleSidebar(); });
+                }
+                if (backdrop) {
+                    backdrop.addEventListener('click', function() { toggleSidebar(false); });
+                }
+            });
+        </script>
         
         @stack('scripts')
     </body>

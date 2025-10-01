@@ -8,6 +8,7 @@ use App\Models\Question;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Rap2hpoutre\FastExcel\FastExcel;
 
 class QuestionnaireController extends Controller
 {
@@ -235,5 +236,28 @@ class QuestionnaireController extends Controller
         
         return redirect()->back()
             ->with('success', "Kuesioner berhasil {$status}.");
+    }
+
+    /**
+     * Export pertanyaan kuesioner ke Excel
+     */
+    public function exportQuestions(Questionnaire $questionnaire)
+    {
+        $questions = $questionnaire->questions()->orderBy('order')->get();
+
+        $exportData = $questions->map(function ($question) {
+            return [
+                'question_text' => $question->question_text,
+                'question_type' => $question->question_type,
+                'category' => $question->category,
+                'is_required' => $question->is_required ? 'yes' : 'no',
+                'order' => $question->order,
+                'options' => $question->options ? implode('|', $question->options) : ''
+            ];
+        });
+
+        $filename = 'questions_' . str_replace(' ', '_', $questionnaire->title) . '_' . now()->format('Y_m_d') . '.xlsx';
+
+        return (new FastExcel($exportData))->download($filename);
     }
 }

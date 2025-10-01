@@ -26,6 +26,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::resource('questionnaires', QuestionnaireController::class);
     Route::post('questionnaires/{questionnaire}/toggle-status', [QuestionnaireController::class, 'toggleStatus'])
         ->name('questionnaires.toggle-status');
+    Route::get('questionnaires/{questionnaire}/export', [QuestionnaireController::class, 'exportQuestions'])
+        ->name('questionnaires.export');
+
+    // Manajemen Admin (User)
+    Route::resource('admins', \App\Http\Controllers\Admin\AdminUserController::class)->except(['show']);
     
     // Pelaporan
     Route::prefix('reports')->name('reports.')->group(function () {
@@ -35,13 +40,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::get('/{questionnaire}/export/pdf', [ReportController::class, 'exportPdf'])->name('export.pdf');
     });
     
-    // Bulk Import
-    Route::prefix('bulk-import')->name('bulk-import.')->group(function () {
-        Route::get('/', [\App\Http\Controllers\Admin\BulkImportController::class, 'showImportForm'])->name('index');
-        Route::get('/template', [\App\Http\Controllers\Admin\BulkImportController::class, 'downloadTemplate'])->name('template');
-        Route::post('/import', [\App\Http\Controllers\Admin\BulkImportController::class, 'import'])->name('import');
-        Route::get('/export/{questionnaire}', [\App\Http\Controllers\Admin\BulkImportController::class, 'exportQuestionsTemplate'])->name('export');
-    });
+    
 });
 
 Route::middleware('auth')->group(function () {

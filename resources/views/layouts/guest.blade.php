@@ -32,7 +32,7 @@
                 </div>
                 <h1 class="university-name">UNIVERSITAS BENGKULU</h1>
                 <p class="login-instruction">
-                    Perhatian! Login Sistem Evaluasi (SIEVAL) dengan menggunakan username dan password <span class="portal-academic">Portal Akademik</span>
+                    Perhatian! Login Sistem Evaluasi (SIELFA) dengan menggunakan username dan password <span class="portal-academic">Portal Akademik</span>
                 </p>
                 
                 <div class="login-form">

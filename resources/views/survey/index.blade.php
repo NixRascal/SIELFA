@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Sistem Evaluasi Pembelajaran Universitas Bengkulu')
+@section('title', 'Sistem Survey Layanan Universitas Bengkulu')
 
 @section('content')
 <div class="branda-container">
@@ -13,7 +13,7 @@
     
     <!-- Title Section -->
     <div class="branda-titles">
-        <h1 class="main-title">SISTEM EVALUASI PEMBELAJARAN</h1>
+        <h1 class="main-title">SISTEM SURVEY LAYANAN</h1>
         <h2 class="sub-title">UNIVERSITAS BENGKULU</h2>
     </div>
     
@@ -27,14 +27,14 @@
     <!-- Survey Selection Section -->
     <div class="survey-selection">
         <a href="#surveys" class="start-button">
-            <i class="fas fa-home me-2"></i>
+            <i data-lucide="home" class="me-2"></i>
             Klik Disini Untuk Memulai
         </a>
     </div>
     
     <!-- Footer -->
     <div class="branda-footer">
-        <p class="copyright">Copyright© 2025 SIEVAL Universitas Bengkulu. All rights reserved.</p>
+        <p class="copyright">Copyright© 2025 SIELFA Universitas Bengkulu. All rights reserved.</p>
     </div>
 </div>
 
@@ -59,7 +59,7 @@
                         @if($questionnaire->icon)
                             <i class="{{ $questionnaire->icon }}"></i>
                         @else
-                            <i class="fas fa-clipboard-list"></i>
+                            <i data-lucide="clipboard-list"></i>
                         @endif
                     </div>
                 </div>
@@ -73,13 +73,13 @@
                     
                     <div class="survey-badges">
                         <span class="badge bg-primary">
-                            <i class="fas fa-users me-1"></i>
+                            <i data-lucide="users" class="me-1"></i>
                             {{ ucfirst($questionnaire->target_respondent) }}
                         </span>
                         
                         @if($questionnaire->total_responses > 0)
                             <small class="text-muted">
-                                <i class="fas fa-chart-bar me-1"></i>
+                                <i data-lucide="bar-chart-3" class="me-1"></i>
                                 {{ $questionnaire->total_responses }} responden
                             </small>
                         @endif
@@ -88,7 +88,7 @@
                     @if($questionnaire->start_date && $questionnaire->end_date)
                         <div class="survey-dates">
                             <small class="text-muted">
-                                <i class="fas fa-calendar me-1"></i>
+                                <i data-lucide="calendar" class="me-1"></i>
                                 {{ $questionnaire->start_date->format('d M Y') }} - 
                                 {{ $questionnaire->end_date->format('d M Y') }}
                             </small>
@@ -98,7 +98,7 @@
                     <div class="survey-actions">
                         <a href="{{ route('survey.show', $questionnaire) }}" 
                            class="btn btn-primary survey-button">
-                            <i class="fas fa-edit me-1"></i>
+                            <i data-lucide="edit-3" class="me-1"></i>
                             Isi Survei
                         </a>
                         
@@ -138,7 +138,7 @@
             <div class="card bg-white bg-opacity-10 border-0">
                 <div class="card-body text-center text-white">
                     <h5 class="card-title mb-3">
-                        <i class="fas fa-info-circle me-2"></i>
+                        <i data-lucide="info" class="me-2"></i>
                         Informasi Survei
                     </h5>
                     <div class="row">
@@ -157,7 +157,7 @@
                         <div class="col-md-4">
                             <div class="mb-3">
                                 <h3 class="fw-bold">
-                                    <i class="fas fa-star text-warning"></i>
+                                    <i data-lucide="star" class="text-warning"></i>
                                 </h3>
                                 <small>Evaluasi Berkelanjutan</small>
                             </div>

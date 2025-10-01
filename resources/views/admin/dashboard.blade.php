@@ -7,7 +7,7 @@
         <div class="d-flex justify-content-between align-items-center">
             <div>
                 <h1 class="page-title">Dashboard Admin</h1>
-                <p class="page-subtitle">Selamat datang di panel administrasi sistem evaluasi pembelajaran</p>
+                <p class="page-subtitle">Selamat datang di panel administrasi sistem survey layanan Universitas Bengkulu</p>
             </div>
             <div>
                 <a href="{{ route('admin.questionnaires.create') }}" class="btn btn-primary">
@@ -167,50 +167,5 @@
         </div>
     </div>
 
-    <!-- Quick Actions -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="admin-card">
-                <div class="admin-card-header">
-                    <h5 class="mb-0">
-                        <i class="fas fa-bolt me-2"></i>
-                        Aksi Cepat
-                    </h5>
-                </div>
-                <div class="admin-card-body">
-                    <div class="row">
-                        <div class="col-md-3 mb-3">
-                            <a href="{{ route('admin.questionnaires.create') }}" class="quick-action">
-                                <i class="fas fa-plus-circle"></i>
-                                <div class="quick-action-title">Buat Kuesioner</div>
-                                <small>Buat kuesioner baru untuk evaluasi</small>
-                            </a>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <a href="{{ route('admin.questionnaires.index') }}" class="quick-action">
-                                <i class="fas fa-list"></i>
-                                <div class="quick-action-title">Kelola Kuesioner</div>
-                                <small>Kelola kuesioner yang sudah ada</small>
-                            </a>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <a href="{{ route('admin.reports.index') }}" class="quick-action">
-                                <i class="fas fa-chart-bar"></i>
-                                <div class="quick-action-title">Lihat Laporan</div>
-                                <small>Analisis data dan laporan</small>
-                            </a>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <a href="{{ route('home') }}" target="_blank" class="quick-action">
-                                <i class="fas fa-external-link-alt"></i>
-                                <div class="quick-action-title">Halaman Publik</div>
-                                <small>Lihat halaman publik</small>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 @endsection

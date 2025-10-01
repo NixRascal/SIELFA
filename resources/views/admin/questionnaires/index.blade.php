@@ -5,13 +5,10 @@
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3 mb-0">Kelola Kuesioner</h1>
+                <h1 class="text-4xl font-bold tracking-tight text-balance text-white sm:text-4xl">Kelola Kuesioner</h1>
                 <div class="btn-group" role="group">
                     <a href="{{ route('admin.questionnaires.create') }}" class="btn btn-primary">
                         <i class="fas fa-plus me-2"></i>Buat Kuesioner Baru
-                    </a>
-                    <a href="{{ route('admin.bulk-import.index') }}" class="btn btn-outline-success">
-                        <i class="fas fa-file-excel me-2"></i>Bulk Import
                     </a>
                 </div>
             </div>
@@ -166,23 +163,14 @@
                                             </td>
                                             <td>
                                                 <div class="btn-group" role="group">
-                                                    <a href="{{ route('admin.questionnaires.show', $questionnaire) }}" 
-                                                       class="btn btn-sm btn-outline-info" title="Lihat Detail">
-                                                        <i class="fas fa-eye"></i>
-                                                    </a>
-                                                    
                                                     <a href="{{ route('admin.questionnaires.edit', $questionnaire) }}" 
                                                        class="btn btn-sm btn-outline-warning" title="Edit">
                                                         <i class="fas fa-edit"></i>
                                                     </a>
-                                                    
                                                     <a href="{{ route('admin.reports.show', $questionnaire) }}" 
-                                                       class="btn btn-sm btn-outline-success" title="Lihat Laporan">
+                                                       class="btn btn-sm btn-outline-success" title="Laporan">
                                                         <i class="fas fa-chart-bar"></i>
                                                     </a>
-                                                </div>
-                                                
-                                                <div class="btn-group ms-1" role="group">
                                                     <form action="{{ route('admin.questionnaires.toggle-status', $questionnaire) }}" 
                                                           method="POST" class="d-inline">
                                                         @csrf
@@ -192,7 +180,6 @@
                                                             <i class="fas {{ $questionnaire->is_active ? 'fa-pause' : 'fa-play' }}"></i>
                                                         </button>
                                                     </form>
-                                                    
                                                     <form action="{{ route('admin.questionnaires.destroy', $questionnaire) }}" 
                                                           method="POST" class="d-inline"
                                                           onsubmit="return confirm('Apakah Anda yakin ingin menghapus kuesioner ini?')">

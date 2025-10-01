@@ -5,7 +5,7 @@
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3 mb-0">Laporan Survei</h1>
+                <h1 class="text-4xl font-bold tracking-tight text-balance text-white sm:text-4xl">Laporan Survei</h1>
                 <div>
                     <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">
                         <i class="fas fa-arrow-left me-2"></i>Kembali ke Dashboard
@@ -122,7 +122,7 @@
                                                         @endif
                                                     </div>
                                                     <div>
-                                                        <div class="fw-bold">{{ $questionnaire->title }}</div>
+                                                        <div class="fw-bold"><a href="{{ route('admin.reports.show', $questionnaire) }}" class="text-decoration-none">{{ $questionnaire->title }}</a></div>
                                                         <small class="text-muted">
                                                             Dibuat oleh {{ $questionnaire->creator->name }}
                                                         </small>

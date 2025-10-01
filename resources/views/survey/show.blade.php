@@ -12,7 +12,7 @@
                     @if($questionnaire->icon)
                         <i class="{{ $questionnaire->icon }}"></i>
                     @else
-                        <i class="fas fa-clipboard-list"></i>
+                        <i data-lucide="clipboard-list"></i>
                     @endif
                 </div>
                 
@@ -24,19 +24,19 @@
                 
                 <div class="d-flex justify-content-center align-items-center gap-3 mb-3">
                     <span class="badge bg-primary">
-                        <i class="fas fa-users me-1"></i>
+                        <i data-lucide="users" class="me-1"></i>
                         Target: {{ ucfirst($questionnaire->target_respondent) }}
                     </span>
                     
                     <span class="badge bg-secondary">
-                        <i class="fas fa-question-circle me-1"></i>
+                        <i data-lucide="help-circle" class="me-1"></i>
                         {{ $questionnaire->questions->count() }} Pertanyaan
                     </span>
                 </div>
                 
                 @if($questionnaire->start_date && $questionnaire->end_date)
                     <small class="text-muted">
-                        <i class="fas fa-calendar me-1"></i>
+                        <i data-lucide="calendar" class="me-1"></i>
                         Periode: {{ $questionnaire->start_date->format('d M Y') }} - {{ $questionnaire->end_date->format('d M Y') }}
                     </small>
                 @endif
@@ -51,7 +51,7 @@
             <div class="card mb-4">
                 <div class="card-header">
                     <h5 class="mb-0">
-                        <i class="fas fa-user me-2"></i>
+                        <i data-lucide="user" class="me-2"></i>
                         Data Responden
                     </h5>
                 </div>
@@ -145,7 +145,7 @@
                             @php $currentCategory = $question->category; @endphp
                             <div class="mt-4 mb-3">
                                 <h6 class="text-primary fw-bold border-bottom pb-2">
-                                    <i class="fas fa-folder me-1"></i>
+                                    <i data-lucide="folder" class="me-1"></i>
                                     {{ $currentCategory }}
                                 </h6>
                             </div>
@@ -235,13 +235,13 @@
             <!-- Submit Button -->
             <div class="text-center mb-4">
                 <button type="submit" class="btn btn-primary btn-lg px-5">
-                    <i class="fas fa-paper-plane me-2"></i>
+                    <i data-lucide="send" class="me-2"></i>
                     Kirim Survei
                 </button>
                 
                 <div class="mt-3">
                     <a href="{{ route('home') }}" class="btn btn-outline-secondary">
-                        <i class="fas fa-arrow-left me-1"></i>
+                        <i data-lucide="arrow-left" class="me-1"></i>
                         Kembali ke Beranda
                     </a>
                 </div>
