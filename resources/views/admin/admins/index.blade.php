@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Manajemen Admin</h1>
+        <h1 class="text-4xl font-bold tracking-tight text-balance text-white sm:text-4xl">Manajemen Admin</h1>
         <a href="{{ route('admin.admins.create') }}" class="btn btn-primary">
             <i class="fas fa-plus me-2"></i>Tambah Admin
         </a>

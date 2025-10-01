@@ -62,10 +62,6 @@ class AdminUserController extends Controller
 
     public function destroy(User $admin)
     {
-        if (auth()->id() === $admin->id) {
-            return redirect()->back()->with('error', 'Anda tidak bisa menghapus akun sendiri.');
-        }
-
         $admin->delete();
         return redirect()->route('admin.admins.index')->with('success', 'Admin berhasil dihapus');
     }
